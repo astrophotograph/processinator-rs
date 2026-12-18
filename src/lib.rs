@@ -27,6 +27,7 @@
 //! for synthetic frames with known ground truth.
 
 pub mod autocrop;
+pub mod balance;
 pub mod curve;
 pub mod denoise;
 pub mod display;
@@ -42,6 +43,7 @@ pub mod synthetic;
 pub mod view;
 
 pub use self::autocrop::{autocrop, detect_edges, AutocropParams, CropBounds};
+pub use self::balance::{white_balance_from_stars, WhiteBalance, WhiteBalanceParams};
 pub use self::curve::{apply_curve, Curve, CURVE_LUT_SIZE};
 pub use self::denoise::{denoise, DenoiseParams, ThresholdMode};
 pub use self::display::{
@@ -55,8 +57,9 @@ pub use self::gradient::{remove_gradient, GradientParams};
 pub use self::image::Image;
 pub use self::pipeline::{prepare, prepare_with_bounds, process, PipelineConfig};
 pub use self::stretch::{
-    mtf_display_solution, mtf_stats_channel, mtf_stats_linked, remove_green, saturate, stretch,
-    MtfSolution, MtfStats, StretchAlgorithm, StretchOptions,
+    apply_mtf_solution, mtf_display_solution, mtf_display_solution_with, mtf_stats_channel,
+    mtf_stats_linked, normalize, remove_green, saturate, stretch, MtfSolution, MtfStats,
+    ShadowRule, StretchAlgorithm, StretchOptions,
 };
 pub use self::synthetic::{make_test_image, Star, SyntheticImage, SyntheticParams};
 pub use self::view::{

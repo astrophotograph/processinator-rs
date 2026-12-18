@@ -105,6 +105,56 @@ Two files copied from stretchinator pin the two implementations together:
 When they change in stretchinator, copy them here again. `Curve` and
 `apply_curve` are usable on their own.
 
+## Raw sensor frames (live previews)
+
+A raw Bayer frame from a camera (a Seestar's star-view preview, say) is not a
+stack: it has no white balance, and after balancing its channels are unequally
+noisy. Three options, off by default, handle that. They came from the ESC
+telescope app's fork of this code.
+
+```rust
+use processinator::{
+    process, white_balance_from_stars, PipelineConfig, ShadowRule, WhiteBalanceParams,
+};
+
+// 1. White balance from the stars, on the un-normalized data.
+let wb = white_balance_from_stars(
+    &mut image,
+    &WhiteBalanceParams {
+        fallback_gains: (1.3, 2.2), // this sensor's, for frames with no stars
+        ..Default::default()
+    },
+);
+// wb.red_gain, wb.blue_gain, wb.measured (false: the fallback was used)
+
+let shown = process(
+    image,
+    &PipelineConfig {
+        // 2. One normalization range for all channels, or the balance is undone.
+        linked_normalization: true,
+        // 3. Let the noisiest channel set the shadow point.
+        shadow_rule: ShadowRule::Noisiest,
+        ..Default::default()
+    },
+);
+```
+
+- **`white_balance_from_stars`** levels the three backgrounds by subtraction
+  and scales red and blue so the frame's stars are white on average. Its
+  fallback gains are the caller's to give; the default `(1.0, 1.0)` changes
+  nothing. `color_calibrate` is a different thing: offset-only, for stacks.
+- **`linked_normalization`** (or `normalize(&mut image, bounds, true)`) maps
+  all channels with one range. Use it for data that is already colour
+  balanced. Leave it off for stacks with a sky cast, where a range per channel
+  is doing useful work.
+- **`ShadowRule::Noisiest`** changes one thing in the linked MTF stretch: the
+  shared distance from median to shadow point is the largest channel's, not
+  the smallest. With unequal noise the default clips the noisy channels inside
+  their own noise: in the test frame (red 1.8x and blue 3.1x green's noise)
+  20 % of blue's background went to zero, against 0.2 % with `Noisiest`.
+  `mtf_display_solution_with` returns the solution under either rule and
+  `apply_mtf_solution` applies one, so a display path stays exact.
+
 ## Algorithms
 
 | Algorithm | Best for | Description |

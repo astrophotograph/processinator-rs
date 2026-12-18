@@ -16,7 +16,7 @@ use crate::denoise::{self, DenoiseParams, ThresholdMode};
 use crate::enhance;
 use crate::gradient::{self, GradientParams};
 use crate::image::Image;
-use crate::stretch::{self, StretchAlgorithm, StretchOptions};
+use crate::stretch::{self, ShadowRule, StretchAlgorithm, StretchOptions};
 
 /// Configuration for the processing pipeline.
 #[derive(Debug, Clone)]
@@ -44,6 +44,16 @@ pub struct PipelineConfig {
     pub color_calibration: bool,
     /// Stretch algorithm (with its parameters) to finish with.
     pub stretch: StretchAlgorithm,
+    /// Which channel sets the shadow point of a linked MTF stretch of a
+    /// color image (see [`ShadowRule`]); ignored for every other stretch.
+    /// Default [`ShadowRule::Quietest`], the behavior before the option
+    /// existed.
+    pub shadow_rule: ShadowRule,
+    /// Normalize all channels with one range instead of one each (see
+    /// [`crate::stretch::normalize`]). For data that is already color
+    /// balanced, e.g. after [`crate::white_balance_from_stars`]; leave it
+    /// off (the default) for stacks with an uncorrected sky cast.
+    pub linked_normalization: bool,
     /// Post-stretch mean-anchored contrast boost; 1.0 disables.
     pub contrast: f64,
     /// Post-stretch star dimming to emphasize nebulosity.
@@ -80,6 +90,8 @@ impl Default for PipelineConfig {
             denoise_mode: ThresholdMode::Hard,
             color_calibration: false,
             stretch: StretchAlgorithm::default(),
+            shadow_rule: ShadowRule::default(),
+            linked_normalization: false,
             contrast: 1.0,
             star_reduction: false,
             star_threshold: 0.8,
@@ -116,7 +128,7 @@ pub fn prepare_with_bounds(mut image: Image, config: &PipelineConfig) -> (Image,
     };
 
     // Normalize to [0, 1]; percentiles come from the interior
-    stretch::normalize_to_01(&mut image, crop);
+    stretch::normalize(&mut image, crop, config.linked_normalization);
 
     if config.gradient_removal {
         gradient::remove_gradient(
@@ -129,7 +141,7 @@ pub fn prepare_with_bounds(mut image: Image, config: &PipelineConfig) -> (Image,
         );
         // Gradient removal shifts the data range; renormalize so the
         // stretch sees the full [0, 1] span (keeps bright stars near white)
-        stretch::normalize_to_01(&mut image, crop);
+        stretch::normalize(&mut image, crop, config.linked_normalization);
     }
 
     (image, crop)
@@ -149,14 +161,31 @@ pub fn process(image: Image, config: &PipelineConfig) -> Image {
         enhance::color_calibrate(&mut result, crop);
     }
 
-    let mut stretched = stretch::stretch(
-        result,
-        &StretchOptions {
-            algorithm: config.stretch.clone(),
-            autocrop: false,
-            pre_normalized: true,
-        },
-    );
+    let noisiest_linked_mtf = match config.stretch {
+        StretchAlgorithm::Mtf {
+            bg_percent,
+            sigma,
+            linked: true,
+        } if config.shadow_rule == ShadowRule::Noisiest && result.is_color() => {
+            Some((bg_percent, sigma))
+        }
+        _ => None,
+    };
+    let mut stretched = if let Some((bg_percent, sigma)) = noisiest_linked_mtf {
+        let solution =
+            stretch::mtf_display_solution_with(&result, bg_percent, sigma, ShadowRule::Noisiest);
+        stretch::apply_mtf_solution(&mut result, &solution);
+        result
+    } else {
+        stretch::stretch(
+            result,
+            &StretchOptions {
+                algorithm: config.stretch.clone(),
+                autocrop: false,
+                pre_normalized: true,
+            },
+        )
+    };
 
     // Denoise the stretched image, not the linear data: normalization and
     // the stretch anchor their statistics on the noise width (percentile

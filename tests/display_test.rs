@@ -15,8 +15,9 @@
 mod common;
 
 use processinator::{
-    mtf_display_solution, mtf_stats_channel, mtf_stats_linked, prepare, process, remove_green,
-    saturate, Image, MtfSolution, MtfStats, PipelineConfig, StretchAlgorithm,
+    apply_mtf_solution, mtf_display_solution, mtf_display_solution_with, mtf_stats_channel,
+    mtf_stats_linked, prepare, process, remove_green, saturate, Image, MtfSolution, MtfStats,
+    PipelineConfig, ShadowRule, StretchAlgorithm,
 };
 
 const BG: f64 = 0.15;
@@ -183,12 +184,15 @@ fn frontend_linked_solution(
     hist: &[u32],
     bg_percent: f64,
     sigma: f64,
+    rule: ShadowRule,
 ) -> MtfSolution {
     let k = sigma * 1.4826;
-    let residual = stats
-        .iter()
-        .map(|s| (s.median - s.p25) + k * s.mad)
-        .fold(f64::INFINITY, f64::min);
+    // The only place the rule enters: the smallest per-channel residual, or the largest.
+    let residuals = stats.iter().map(|s| (s.median - s.p25) + k * s.mad);
+    let residual = match rule {
+        ShadowRule::Quietest => residuals.fold(f64::INFINITY, f64::min),
+        ShadowRule::Noisiest => residuals.fold(f64::NEG_INFINITY, f64::max),
+    };
     let shadows: Vec<f64> = stats
         .iter()
         .map(|s| (s.median - residual).max(0.0))
@@ -248,7 +252,7 @@ fn frontend_solution_matches_exact_rgb() {
         (0.15, 0.0),
     ] {
         let exact = mtf_display_solution(&prepared, bg, sigma);
-        let front = frontend_linked_solution(&stats, &hist, bg, sigma);
+        let front = frontend_linked_solution(&stats, &hist, bg, sigma, ShadowRule::Quietest);
 
         // Shadows and scale are pure scalar math over the same stats — exact
         assert_eq!(front.shadows, exact.shadows, "bg={bg} sigma={sigma}");
@@ -302,4 +306,104 @@ fn empty_channel_gets_identity_solution() {
     let img = Image::new_mono(16, 16, data.clone());
     let out = shader_stretch(&img, &sol, &config(BG, SIGMA));
     assert_eq!(out.channel(0), &data[..]);
+}
+
+// ---------------------------------------------------------------------------
+// The same contract under ShadowRule::Noisiest
+// ---------------------------------------------------------------------------
+
+fn noisiest_config(bg_percent: f64, sigma: f64) -> PipelineConfig {
+    PipelineConfig {
+        shadow_rule: ShadowRule::Noisiest,
+        ..config(bg_percent, sigma)
+    }
+}
+
+#[test]
+fn shader_path_matches_pipeline_rgb_with_the_noisiest_rule() {
+    let field = common::rgb_field();
+    let cfg = noisiest_config(BG, SIGMA);
+    let prepared = prepare(field.data.clone(), &cfg);
+    let sol = mtf_display_solution_with(&prepared, BG, SIGMA, ShadowRule::Noisiest);
+    let shader = shader_stretch(&prepared, &sol, &cfg);
+    let pipeline = process(field.data, &cfg);
+    let diff = max_abs_diff(&shader, &pipeline);
+    assert!(
+        diff < 1e-12,
+        "shader path diverged from the pipeline: {diff}"
+    );
+
+    // and it is a different stretch from the default one on this image
+    let default = mtf_display_solution(&prepared, BG, SIGMA);
+    assert_ne!(sol.shadows, default.shadows);
+    assert!(sol
+        .shadows
+        .iter()
+        .zip(&default.shadows)
+        .all(|(n, q)| n <= q));
+}
+
+#[test]
+fn apply_mtf_solution_is_the_linked_stretch() {
+    let field = common::rgb_field();
+    let cfg = PipelineConfig {
+        green_removal: 0.0,
+        saturation: 1.0,
+        ..config(BG, SIGMA)
+    };
+    let prepared = prepare(field.data.clone(), &cfg);
+    let mut applied = prepared.clone();
+    apply_mtf_solution(&mut applied, &mtf_display_solution(&prepared, BG, SIGMA));
+    let pipeline = process(field.data, &cfg);
+    assert_eq!(applied.channels(), pipeline.channels());
+}
+
+#[test]
+fn frontend_solution_matches_exact_rgb_with_the_noisiest_rule() {
+    let field = common::rgb_field();
+    let cfg = noisiest_config(BG, SIGMA);
+    let prepared = prepare(field.data.clone(), &cfg);
+    let stats: Vec<MtfStats> = prepared
+        .channels()
+        .iter()
+        .map(|ch| mtf_stats_linked(ch))
+        .collect();
+    let hist = histogram(prepared.channel(1));
+    for (bg, sigma) in [
+        (0.10, 3.0),
+        (0.15, 3.0),
+        (0.25, 2.0),
+        (0.40, 1.0),
+        (0.15, 0.0),
+    ] {
+        let exact = mtf_display_solution_with(&prepared, bg, sigma, ShadowRule::Noisiest);
+        let front = frontend_linked_solution(&stats, &hist, bg, sigma, ShadowRule::Noisiest);
+        assert_eq!(front.shadows, exact.shadows, "bg={bg} sigma={sigma}");
+        assert!((front.scale - exact.scale).abs() < 1e-15);
+        assert!(
+            (front.midtone - exact.midtone).abs() < 1e-3,
+            "midtone diverged at bg={bg} sigma={sigma}: {} vs {}",
+            front.midtone,
+            exact.midtone
+        );
+        let diff = max_abs_diff(
+            &shader_stretch(&prepared, &exact, &cfg),
+            &shader_stretch(&prepared, &front, &cfg),
+        );
+        assert!(diff < 2.0 / 255.0, "bg={bg} sigma={sigma}: {diff}");
+    }
+}
+
+#[test]
+fn the_rule_makes_no_difference_to_mono() {
+    let field = common::mono_field();
+    let cfg = config(BG, SIGMA);
+    let prepared = prepare(field.data.clone(), &cfg);
+    assert_eq!(
+        mtf_display_solution_with(&prepared, BG, SIGMA, ShadowRule::Noisiest),
+        mtf_display_solution(&prepared, BG, SIGMA)
+    );
+    let a = process(field.data.clone(), &cfg);
+    let b = process(field.data, &noisiest_config(BG, SIGMA));
+    assert_eq!(a.channels(), b.channels());
 }

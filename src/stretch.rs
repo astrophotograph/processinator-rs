@@ -170,15 +170,41 @@ pub fn stretch(mut image: Image, options: &StretchOptions) -> Image {
 /// from compressing the useful range; a constant channel comes back all
 /// zero.
 pub(crate) fn normalize_to_01(image: &mut Image, stats_bounds: CropBounds) {
+    normalize(image, stats_bounds, false);
+}
+
+/// Normalize data to [0, 1] in place, from percentiles (0.1, 99.99) of the
+/// interior left by `stats_bounds` (pass `(0, 0, 0, 0)` for the whole frame).
+///
+/// `linked: false` gives every channel its own range. That is what a
+/// telescope stack with an uncorrected sky cast wants: stretching each
+/// channel to its own range is part of what removes the cast.
+///
+/// `linked: true` maps all channels with one range: the smallest of the
+/// per-channel low percentiles and the largest of the high ones. Channel
+/// ratios survive, so use it for data that is already colour balanced: after
+/// [`crate::white_balance_from_stars`], or from a camera that balanced it.
+/// A per-channel range there would rescale the channels against each other
+/// and undo the balance. Mono is the same either way.
+///
+/// A channel (or, linked, an image) with no range comes back all zero.
+pub fn normalize(image: &mut Image, stats_bounds: CropBounds, linked: bool) {
     // One channel's interior scratch at a time — three parallel copies of
     // a 26 MP plane is real memory; the selection is O(n) so the apply
     // loop below dominates anyway
-    let ranges: Vec<(f64, f64)> = (0..image.num_channels())
+    let mut ranges: Vec<(f64, f64)> = (0..image.num_channels())
         .map(|c| {
             let mut interior = image.channel_interior(c, stats_bounds);
             stats::percentile_pair_in_place(&mut interior, 0.1, 99.99)
         })
         .collect();
+    if linked {
+        let shared = (
+            ranges.iter().map(|r| r.0).fold(f64::INFINITY, f64::min),
+            ranges.iter().map(|r| r.1).fold(f64::NEG_INFINITY, f64::max),
+        );
+        ranges.fill(shared);
+    }
     image
         .channels_mut()
         .par_iter_mut()
@@ -198,6 +224,28 @@ pub(crate) fn normalize_to_01(image: &mut Image, stats_bounds: CropBounds) {
 // ---------------------------------------------------------------------------
 // MTF (Midtones Transfer Function) — brought over from astra
 // ---------------------------------------------------------------------------
+
+/// Which channel sets the shadow point of a linked MTF stretch.
+///
+/// Each channel has a natural distance from its median down to its shadow
+/// point, `(median - p25) + sigma * 1.4826 * MAD`; the linked stretch uses one
+/// distance for all channels so the sky comes out neutral, and this chooses
+/// which.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ShadowRule {
+    /// The smallest distance: the quietest channel decides. The default, and
+    /// right for stacks, where the channels are about equally noisy.
+    #[default]
+    Quietest,
+    /// The largest distance: the noisiest channel decides. Use it when the
+    /// channels have unequal noise, typically a raw sensor frame after white
+    /// balance (green is the mean of two photosites, and red and blue have
+    /// been multiplied up). With `Quietest` the noisy channels are clipped
+    /// closer to their median than their own noise warrants, and a good part
+    /// of their background goes to zero: black speckle. The price is a
+    /// slightly higher black point in the quiet channel.
+    Noisiest,
+}
 
 /// Order statistics driving an MTF stretch solution.
 ///
@@ -311,11 +359,52 @@ fn midtone_for_background(median: f64, bg_percent: f64) -> f64 {
 /// reproduces `StretchAlgorithm::Mtf { linked: true, .. }` exactly — this is
 /// the contract the WebGL display stretch in astra is built on.
 pub fn mtf_display_solution(image: &Image, bg_percent: f64, sigma: f64) -> MtfSolution {
+    mtf_display_solution_with(image, bg_percent, sigma, ShadowRule::default())
+}
+
+/// [`mtf_display_solution`] with the shadow rule chosen (see [`ShadowRule`]).
+/// The contract is the same: applying the solution per pixel
+/// ([`apply_mtf_solution`]) is the linked stretch under that rule. Mono has
+/// one channel, so the rule makes no difference there.
+pub fn mtf_display_solution_with(
+    image: &Image,
+    bg_percent: f64,
+    sigma: f64,
+    rule: ShadowRule,
+) -> MtfSolution {
     if image.is_color() {
-        mtf_linked_solution(image.channels(), bg_percent, sigma)
+        mtf_linked_solution(image.channels(), bg_percent, sigma, rule)
     } else {
         mtf_channel_solution(image.channel(0), bg_percent, sigma)
     }
+}
+
+/// Apply an MTF solution in place:
+/// `v' = MTF(midtone, clamp((v - shadows[c]) * scale, 0, 1))`.
+///
+/// With a solution from [`mtf_display_solution`] this is exactly the linked
+/// MTF stretch; with one from [`mtf_display_solution_with`] it is the stretch
+/// under the chosen [`ShadowRule`]. The image must be the normalized one the
+/// solution was computed from.
+///
+/// # Panics
+///
+/// If the solution has fewer shadows than the image has channels.
+pub fn apply_mtf_solution(image: &mut Image, solution: &MtfSolution) {
+    assert!(
+        solution.shadows.len() >= image.num_channels(),
+        "solution has {} shadows for {} channels",
+        solution.shadows.len(),
+        image.num_channels()
+    );
+    image
+        .channels_mut()
+        .par_iter_mut()
+        .enumerate()
+        .for_each(|(i, ch)| {
+            apply_shadow_scale(ch, solution.shadows[i], solution.scale);
+            apply_mtf(ch, solution.midtone);
+        });
 }
 
 fn stretch_mtf(image: &mut Image, bg_percent: f64, sigma: f64, linked: bool) {
@@ -340,7 +429,7 @@ fn stretch_mtf(image: &mut Image, bg_percent: f64, sigma: f64, linked: bool) {
 /// per-channel background offset flattens the sky cast while leaving
 /// channel ratios (color) intact.
 fn stretch_mtf_linked(channels: &mut [Vec<f64>], bg_percent: f64, sigma: f64) {
-    let sol = mtf_linked_solution(channels, bg_percent, sigma);
+    let sol = mtf_linked_solution(channels, bg_percent, sigma, ShadowRule::Quietest);
     channels.par_iter_mut().enumerate().for_each(|(i, ch)| {
         apply_shadow_scale(ch, sol.shadows[i], sol.scale);
         apply_mtf(ch, sol.midtone);
@@ -349,7 +438,12 @@ fn stretch_mtf_linked(channels: &mut [Vec<f64>], bg_percent: f64, sigma: f64) {
 
 /// Solution for the linked path — see [`stretch_mtf_linked`]'s docs for the
 /// reasoning behind each step.
-fn mtf_linked_solution(channels: &[Vec<f64>], bg_percent: f64, sigma: f64) -> MtfSolution {
+fn mtf_linked_solution(
+    channels: &[Vec<f64>],
+    bg_percent: f64,
+    sigma: f64,
+    rule: ShadowRule,
+) -> MtfSolution {
     // Step 1: Per-channel statistics
     let stats: Vec<MtfStats> = channels.par_iter().map(|ch| mtf_stats_linked(ch)).collect();
 
@@ -361,11 +455,16 @@ fn mtf_linked_solution(channels: &[Vec<f64>], bg_percent: f64, sigma: f64) -> Mt
     // subtracted as "background". Taking the smallest residual across
     // channels as the shared target removes the sky color cast by offset
     // alone; signal above the sky keeps its channel deltas exactly.
+    // That is ShadowRule::Quietest. With channels of unequal noise the
+    // smallest residual is the quiet channel's, and the noisy ones are
+    // clipped inside their own noise; ShadowRule::Noisiest takes the largest
+    // instead.
     let k = sigma * 1.4826;
-    let residual = stats
-        .iter()
-        .map(|s| (s.median - s.p25) + k * s.mad)
-        .fold(f64::INFINITY, f64::min);
+    let residuals = stats.iter().map(|s| (s.median - s.p25) + k * s.mad);
+    let residual = match rule {
+        ShadowRule::Quietest => residuals.fold(f64::INFINITY, f64::min),
+        ShadowRule::Noisiest => residuals.fold(f64::NEG_INFINITY, f64::max),
+    };
     let shadows: Vec<f64> = stats
         .iter()
         .map(|s| (s.median - residual).max(0.0))
