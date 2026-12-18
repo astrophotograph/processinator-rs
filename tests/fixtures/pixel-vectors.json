@@ -1,0 +1,2320 @@
+[
+ {
+  "name": "identity",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.8,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.20000000000000004,
+   0.5,
+   0.8
+  ]
+ },
+ {
+  "name": "black and white ends",
+  "channels": [
+   {
+    "x": 0,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 1,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0,
+   1,
+   0.5
+  ]
+ },
+ {
+  "name": "inputs outside 0..1 clamp",
+  "channels": [
+   {
+    "x": -0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 1.4,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0,
+   1,
+   0.5
+  ]
+ },
+ {
+  "name": "black point clips, white point saturates",
+  "channels": [
+   {
+    "x": 0.05,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.1,
+     "white": 0.9,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.1,
+     "white": 0.9,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.95,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0.1,
+     "white": 0.9,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0,
+   0.5,
+   1
+  ]
+ },
+ {
+  "name": "white not above black",
+  "channels": [
+   {
+    "x": 0.3,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.5,
+     "white": 0.5,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.5,
+     "white": 0.4,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0,
+   0,
+   0.6999999999999998
+  ]
+ },
+ {
+  "name": "strong midtone stretch of faint data",
+  "channels": [
+   {
+    "x": 0.001,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.0005,
+     "white": 1,
+     "mid": 0.002
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.002,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.0005,
+     "white": 1,
+     "mid": 0.002
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.004,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0.0005,
+     "white": 1,
+     "mid": 0.002
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.1998398077693232,
+   0.4285714285714286,
+   0.636827711941659
+  ]
+ },
+ {
+  "name": "linked stretch (one transfer function)",
+  "channels": [
+   {
+    "x": 0.04,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.02,
+     "white": 0.9723809523809523,
+     "mid": 0.08
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.05,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.02,
+     "white": 0.9723809523809523,
+     "mid": 0.08
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.03,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0.02,
+     "white": 0.9723809523809523,
+     "mid": 0.08
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.1978697255223269,
+   0.2722149164005261,
+   0.10875928844854763
+  ]
+ },
+ {
+  "name": "each channel stretched on its own",
+  "channels": [
+   {
+    "x": 0.01,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.004,
+     "white": 0.8,
+     "mid": 0.03
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.02,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.01,
+     "white": 1,
+     "mid": 0.06
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.005,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0.001,
+     "white": 0.5,
+     "mid": 0.01
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.19715447154471544,
+   0.13782991202346043,
+   0.4444444444444444
+  ]
+ },
+ {
+  "name": "a curve on one channel only",
+  "channels": [
+   {
+    "x": 0.3,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.45
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.44999999999999996,
+   0.3,
+   0.3
+  ]
+ },
+ {
+  "name": "a different curve per channel",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.45
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.15
+     ],
+     [
+      0.75,
+      0.85
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.31587301587301586,
+   0.5,
+   0.6599999999999998
+  ]
+ },
+ {
+  "name": "curve that is not monotone",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      0.6,
+      0.3
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.45,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.8,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.6888888888888889,
+   0.44999999999999996,
+   0.8
+  ]
+ },
+ {
+  "name": "green removal, full",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 1,
+  "rgb": [
+   0.2,
+   0.25,
+   0.3
+  ]
+ },
+ {
+  "name": "green removal, half",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0.5,
+  "rgb": [
+   0.2,
+   0.4749999999999999,
+   0.3
+  ]
+ },
+ {
+  "name": "green removal leaves green below the red-blue mean alone",
+  "channels": [
+   {
+    "x": 0.6,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 1,
+  "rgb": [
+   0.6000000000000001,
+   0.3,
+   0.5
+  ]
+ },
+ {
+  "name": "saturation boost",
+  "channels": [
+   {
+    "x": 0.3,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.4,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1.5,
+  "greenRemoval": 0,
+  "rgb": [
+   0.24999999999999994,
+   0.5499999999999998,
+   0.4
+  ]
+ },
+ {
+  "name": "saturation boost that clips",
+  "channels": [
+   {
+    "x": 0.05,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.9,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.1,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 3,
+  "greenRemoval": 0,
+  "rgb": [
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "saturation zero is grey",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.6,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 0,
+  "greenRemoval": 0,
+  "rgb": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "name": "green removal then saturation",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1.25,
+  "greenRemoval": 0.5,
+  "rgb": [
+   0.16875000000000007,
+   0.5125,
+   0.29375
+  ]
+ },
+ {
+  "name": "master curve",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.8,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    0.15
+   ],
+   [
+    0.75,
+    0.85
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.10720000000000005,
+   0.5,
+   0.8928
+  ]
+ },
+ {
+  "name": "master curve with lifted black",
+  "channels": [
+   {
+    "x": 0,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 1,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0.1
+   ],
+   [
+    1,
+    0.9
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.1,
+   0.5000000000000001,
+   0.9
+  ]
+ },
+ {
+  "name": "everything at once",
+  "channels": [
+   {
+    "x": 0.012,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.004,
+     "white": 0.8,
+     "mid": 0.03
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.45
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.02,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.01,
+     "white": 1,
+     "mid": 0.06
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.007,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0.001,
+     "white": 0.5,
+     "mid": 0.01
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.15
+     ],
+     [
+      0.75,
+      0.85
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    0.15
+   ],
+   [
+    0.75,
+    0.85
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1.25,
+  "greenRemoval": 0.5,
+  "rgb": [
+   0.3254616470212587,
+   0.04150724914968748,
+   0.695539738231673
+  ]
+ },
+ {
+  "name": "mono: one channel shown grey",
+  "channels": [
+   {
+    "x": 0.01,
+    "color": [
+     1,
+     1,
+     1
+    ],
+    "stretch": {
+     "black": 0.002,
+     "white": 1,
+     "mid": 0.02
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.45
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.43069135942015907,
+   0.43069135942015907,
+   0.43069135942015907
+  ]
+ },
+ {
+  "name": "three filters in the SHO palette",
+  "channels": [
+   {
+    "x": 0.004,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.001,
+     "white": 1,
+     "mid": 0.01
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.02,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0.003,
+     "white": 1,
+     "mid": 0.05
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.15
+     ],
+     [
+      0.75,
+      0.85
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.006,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0.001,
+     "white": 0.6,
+     "mid": 0.02
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1.4,
+  "greenRemoval": 0.6,
+  "rgb": [
+   0.23229554516304723,
+   0.11778296996697754,
+   0.3195378427828521
+  ]
+ },
+ {
+  "name": "two filters in HOO: one channel feeds two colours",
+  "channels": [
+   {
+    "x": 0.02,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0.003,
+     "white": 1,
+     "mid": 0.05
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.006,
+    "color": [
+     0,
+     1,
+     1
+    ],
+    "stretch": {
+     "black": 0.001,
+     "white": 0.6,
+     "mid": 0.02
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.45
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0.24788948580199544,
+   0.4407236731423322,
+   0.4407236731423322
+  ]
+ },
+ {
+  "name": "four channels with colours above 1: the sum clips",
+  "channels": [
+   {
+    "x": 0.6,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.4,
+    "color": [
+     1.5,
+     1.5,
+     1.5
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "name": "no channels is black",
+  "channels": [],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "rgb": [
+   0,
+   0,
+   0
+  ]
+ }
+]

@@ -27,6 +27,7 @@
 //! for synthetic frames with known ground truth.
 
 pub mod autocrop;
+pub mod curve;
 pub mod denoise;
 pub mod display;
 pub mod enhance;
@@ -38,8 +39,10 @@ pub mod pipeline;
 mod stats;
 pub mod stretch;
 pub mod synthetic;
+pub mod view;
 
 pub use self::autocrop::{autocrop, detect_edges, AutocropParams, CropBounds};
+pub use self::curve::{apply_curve, Curve, CURVE_LUT_SIZE};
 pub use self::denoise::{denoise, DenoiseParams, ThresholdMode};
 pub use self::display::{
     build_display_payload, build_display_payload_from_fits, DisplayPayloadOptions, PixelFormat,
@@ -56,3 +59,7 @@ pub use self::stretch::{
     MtfSolution, MtfStats, StretchAlgorithm, StretchOptions,
 };
 pub use self::synthetic::{make_test_image, Star, SyntheticImage, SyntheticParams};
+pub use self::view::{
+    apply_view, apply_view_to_image, auto_stretch, image_planes, ChannelStretch, ChannelView, View,
+    ViewPlane,
+};

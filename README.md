@@ -74,6 +74,37 @@ Version 1 was astra's private format, with one set of statistics and a
 histogram of the green channel only, so a client could solve only a linked
 stretch. Version 2 is what makes per-channel stretching possible client-side.
 
+## Applying a view (what the browser showed, at full resolution)
+
+The browser library [stretchinator](https://code.middlefork.org/astrophotograph/stretchinator)
+edits a *view* — per-channel black / white / midtone and a tone curve each, a
+colour per channel, green removal, saturation and a master curve — and draws it
+on the GPU from the display payload above. `apply_view` renders the same view
+here, so a saved image matches its preview:
+
+```rust
+use processinator::{apply_view_to_image, prepare, read_fits, PipelineConfig, View};
+
+let image = prepare(read_fits("stack.fits")?, &PipelineConfig::default());
+let view: View = serde_json::from_str(&view_json)?; // as saved by the page
+let shown = apply_view_to_image(&image, &view);     // 3 channels, 0..1
+```
+
+`apply_view` takes planes by id instead (`ViewPlane`), for mono filter images
+mixed by colour (`"Ha"`, `"OIII"`, …) and for a stretch decided elsewhere: a
+linked stretch goes in as `ViewPlane::stretch` on each plane (`black =
+shadows[c]`, `white = shadows[c] + 1/scale`, `mid = midtone` from
+`mtf_display_solution`). A channel with `auto` set takes its black point and
+midtone from the statistics of the plane it is given, so give it the full image
+(the payload's statistics are the full image's too).
+
+The order of operations is fixed and is written out at the top of `src/view.rs`.
+Two files copied from stretchinator pin the two implementations together:
+`tests/fixtures/curve-vectors.json` (the tone curve, to 1e-12) and
+`tests/fixtures/pixel-vectors.json` (the whole pipeline for one pixel, to 1e-6).
+When they change in stretchinator, copy them here again. `Curve` and
+`apply_curve` are usable on their own.
+
 ## Algorithms
 
 | Algorithm | Best for | Description |

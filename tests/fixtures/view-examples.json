@@ -1,0 +1,284 @@
+[
+  {
+    "name": "default RGB view",
+    "view": {
+      "channels": [
+        {
+          "id": "R",
+          "enabled": true,
+          "color": [
+            1,
+            0,
+            0
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "G",
+          "enabled": true,
+          "color": [
+            0,
+            1,
+            0
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "enabled": true,
+          "color": [
+            0,
+            0,
+            1
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "linked": false,
+      "master": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "saturation": 1,
+      "greenRemoval": 0,
+      "background": 0.2
+    }
+  },
+  {
+    "name": "RGB with per-channel adjustments and a master curve",
+    "view": {
+      "channels": [
+        {
+          "id": "R",
+          "enabled": true,
+          "color": [
+            1,
+            0,
+            0
+          ],
+          "auto": false,
+          "black": 0.02,
+          "white": 0.9,
+          "mid": 0.12,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "G",
+          "enabled": true,
+          "color": [
+            0,
+            1,
+            0
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "enabled": true,
+          "color": [
+            0,
+            0,
+            1
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              0.3,
+              0.42
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "linked": false,
+      "master": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.2
+        ],
+        [
+          0.75,
+          0.82
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "saturation": 1.25,
+      "greenRemoval": 0.5,
+      "background": 0.2
+    }
+  },
+  {
+    "name": "three mono filters in the SHO palette",
+    "view": {
+      "channels": [
+        {
+          "id": "S",
+          "enabled": true,
+          "color": [
+            1,
+            0,
+            0
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "H",
+          "enabled": true,
+          "color": [
+            0,
+            1,
+            0
+          ],
+          "auto": true,
+          "black": 0,
+          "white": 1,
+          "mid": 0.5,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "O",
+          "enabled": true,
+          "color": [
+            0,
+            0,
+            1
+          ],
+          "auto": false,
+          "black": 0.001,
+          "white": 0.6,
+          "mid": 0.05,
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "linked": false,
+      "master": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "saturation": 1.4,
+      "greenRemoval": 0.6,
+      "background": 0.15
+    }
+  }
+]
