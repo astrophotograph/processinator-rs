@@ -8,6 +8,13 @@ description = "Astronomy image processing: nonlinear stretching, gradient remova
 
 [dependencies]
 fitrs = "0.5"
+half = "2.7.1"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 rayon = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 thiserror = "2"
+
+[dev-dependencies]
+half = "2.7.1"
+serde_json = "1.0.157"

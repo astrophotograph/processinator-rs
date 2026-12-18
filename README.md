@@ -37,6 +37,43 @@ let result = process(&data, &PipelineConfig {
 
 Images are the planar [`Image`] type: one or three row-major `f64` channel planes, mirroring the `(H, W)` / `(H, W, 3)` numpy layouts of the Python library and the channel-first layout of astro FITS files.
 
+## Display payload (browser-side stretching)
+
+For a renderer that stretches in the browser (the
+[stretchinator](https://code.middlefork.org/astrophotograph/stretchinator)
+package: real-time stretch and curves on the GPU), `build_display_payload`
+packs a **linear** image, statistics and histograms into one binary blob:
+
+```rust
+use processinator::{
+    build_display_payload, prepare, read_fits, DisplayPayloadOptions, PipelineConfig, PixelFormat,
+};
+
+// A stacked image: normalize and remove the gradient, but do not stretch
+let prepared = prepare(read_fits("stack.fits")?, &PipelineConfig::default());
+let payload = build_display_payload(
+    &prepared,
+    &DisplayPayloadOptions { max_dim: 2048, pixel_format: PixelFormat::F16, ..Default::default() },
+);
+```
+
+The input must be in [0, 1] and unstretched: the output of `prepare`, or a live
+frame divided by its full-scale value. `build_display_payload_from_fits` does
+the read and `prepare` for you.
+
+Layout, version 2, little-endian:
+`[u32 header_len][JSON header, padded to 4 bytes][u32 × histBins × channels][pixels]`.
+Pixels are planar, row 0 first, `f32` or half floats, block-averaged so the
+longer edge fits `max_dim`. The header carries, for **every** channel and
+computed at full resolution, `stats` (`mtf_stats_channel`: for stretching each
+channel on its own) and, for color, `linkedStats` (`mtf_stats_linked`: for the
+linked stretch), each `{median, p25, mad, count}`. See `src/display.rs` for the
+field list.
+
+Version 1 was astra's private format, with one set of statistics and a
+histogram of the green channel only, so a client could solve only a linked
+stretch. Version 2 is what makes per-channel stretching possible client-side.
+
 ## Algorithms
 
 | Algorithm | Best for | Description |
