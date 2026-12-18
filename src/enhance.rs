@@ -268,7 +268,10 @@ mod tests {
         // Add-only: channels rise to the red level, nothing is scaled
         assert!((bg(0) - 0.4).abs() < 1e-9);
         for c in 0..3 {
-            assert!((img.get(32, 32, c) - bg(c) - 0.3).abs() < 1e-9, "star delta channel {c}");
+            assert!(
+                (img.get(32, 32, c) - bg(c) - 0.3).abs() < 1e-9,
+                "star delta channel {c}"
+            );
         }
     }
 
@@ -278,7 +281,11 @@ mod tests {
         // stacking edges — and the edge is darker in blue than in red,
         // exactly the kind of corner that used to drive the gains.
         let (w, h) = (64usize, 64usize);
-        let mut img = Image::new_rgb(w, h, [vec![0.20; w * h], vec![0.20; w * h], vec![0.20; w * h]]);
+        let mut img = Image::new_rgb(
+            w,
+            h,
+            [vec![0.20; w * h], vec![0.20; w * h], vec![0.20; w * h]],
+        );
         for y in 0..h {
             for x in 0..w {
                 if y < 8 || x < 10 {

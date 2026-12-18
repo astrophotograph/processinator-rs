@@ -215,11 +215,22 @@ fn statistical_hits_target_and_keeps_dark_lane_separated() {
         }),
     );
     let ch = out.channel(0);
-    let lane: Vec<f64> = (55..65).flat_map(|y| ch[y * w..(y + 1) * w].to_vec()).collect();
-    let sky: Vec<f64> = (90..100).flat_map(|y| ch[y * w..(y + 1) * w].to_vec()).collect();
+    let lane: Vec<f64> = (55..65)
+        .flat_map(|y| ch[y * w..(y + 1) * w].to_vec())
+        .collect();
+    let sky: Vec<f64> = (90..100)
+        .flat_map(|y| ch[y * w..(y + 1) * w].to_vec())
+        .collect();
     let (lane_med, sky_med) = (median(&lane), median(&sky));
-    assert!((image_median(&out) - target).abs() < 0.03, "median {}", image_median(&out));
+    assert!(
+        (image_median(&out) - target).abs() < 0.03,
+        "median {}",
+        image_median(&out)
+    );
     // A 6% dip in linear data stays a clear step after the stretch
-    assert!(sky_med - lane_med > 0.03, "sky {sky_med} vs lane {lane_med}");
+    assert!(
+        sky_med - lane_med > 0.03,
+        "sky {sky_med} vs lane {lane_med}"
+    );
     assert_unit_range(&out);
 }

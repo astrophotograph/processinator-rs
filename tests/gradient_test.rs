@@ -128,11 +128,24 @@ fn dark_lane_keeps_its_depth_and_is_not_crushed() {
     let mut img = Image::new_mono(w, h, data);
     remove_gradient(&mut img, &GradientParams::default());
     let ch = img.channel(0);
-    let lane: Vec<f64> = (55..65).flat_map(|y| ch[y * w..(y + 1) * w].to_vec()).collect();
-    let sky: Vec<f64> = (90..100).flat_map(|y| ch[y * w..(y + 1) * w].to_vec()).collect();
+    let lane: Vec<f64> = (55..65)
+        .flat_map(|y| ch[y * w..(y + 1) * w].to_vec())
+        .collect();
+    let sky: Vec<f64> = (90..100)
+        .flat_map(|y| ch[y * w..(y + 1) * w].to_vec())
+        .collect();
     let (lane_med, sky_med) = (median(&lane), median(&sky));
-    assert!(sky_med > 0.2, "background level kept, not re-zeroed: {sky_med}");
-    assert!(lane_med > 0.05, "lane must not be clamped to black: {lane_med}");
+    assert!(
+        sky_med > 0.2,
+        "background level kept, not re-zeroed: {sky_med}"
+    );
+    assert!(
+        lane_med > 0.05,
+        "lane must not be clamped to black: {lane_med}"
+    );
     let depth = (sky_med - lane_med) / sky_med;
-    assert!((depth - 0.15).abs() < 0.05, "lane depth {depth} drifted from 0.15");
+    assert!(
+        (depth - 0.15).abs() < 0.05,
+        "lane depth {depth} drifted from 0.15"
+    );
 }
