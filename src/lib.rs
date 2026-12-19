@@ -37,6 +37,7 @@ pub mod fits_io;
 pub mod gradient;
 pub mod image;
 pub mod pipeline;
+pub mod recipe;
 mod stats;
 pub mod stretch;
 pub mod synthetic;
@@ -56,6 +57,9 @@ pub use self::fits_io::{fits_to_image, read_fits, to_dynamic_image, write_fits};
 pub use self::gradient::{remove_gradient, GradientParams};
 pub use self::image::Image;
 pub use self::pipeline::{prepare, prepare_with_bounds, process, PipelineConfig};
+pub use self::recipe::{
+    finish_recipe, prepare_recipe, run_recipe, Recipe, RecipeError, Step, StepOp, RECIPE_VERSION,
+};
 pub use self::stretch::{
     apply_mtf_solution, mtf_display_solution, mtf_display_solution_with, mtf_stats_channel,
     mtf_stats_linked, normalize, remove_green, saturate, stretch, MtfSolution, MtfStats,

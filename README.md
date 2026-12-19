@@ -105,6 +105,60 @@ Two files copied from stretchinator pin the two implementations together:
 When they change in stretchinator, copy them here again. `Curve` and
 `apply_curve` are usable on their own.
 
+## Recipes (the pipeline as data)
+
+`process` runs a fixed order of steps switched by a flat `PipelineConfig`. A
+`Recipe` is the same thing written down: an ordered list of steps with their
+parameters, as JSON. Store it beside the image it made and the user can open
+it again, change one number or reorder two steps, and run it again.
+
+```json
+{
+  "version": 1,
+  "steps": [
+    { "op": "gradient", "order": 2, "sigma": 2.5 },
+    { "op": "stretch",
+      "algorithm": { "method": "mtf", "bgPercent": 0.15, "sigma": 3.0, "linked": true } },
+    { "op": "denoise", "threshold": 3.0, "enabled": false },
+    { "op": "greenRemoval", "amount": 0.5 },
+    { "op": "saturation", "amount": 1.25 }
+  ]
+}
+```
+
+```rust
+use processinator::{read_fits, run_recipe, Recipe};
+
+let recipe = Recipe::from_json(&stored)?;      // parsed and checked
+let picture = run_recipe(read_fits(path)?, &recipe)?;
+```
+
+| Phase | Steps | Rule |
+| --- | --- | --- |
+| linear | `whiteBalanceStars`, `gradient`, `colorCalibrate` | before the tone step; `whiteBalanceStars` only first |
+| tone | `stretch` (one algorithm) or `view` (per-channel stretch and curves) | exactly one enabled |
+| display | `denoise`, `contrast`, `starReduction`, `greenRemoval`, `saturation`, `curve` | after the tone step, in the recipe's order |
+
+- `"enabled": false` keeps a step and its numbers but skips it.
+- Every parameter has a default (`{"op": "gradient"}` is a whole step), and
+  writing a recipe out writes every parameter, so a stored recipe does not
+  change when a default does. The stretch `algorithm` has no defaults.
+- Unknown operations and misspelt fields are refused. Errors name the step:
+  `step 2 (saturation): amount must be between 0 and 4, not 9`. They are
+  written to be shown to whoever, or whatever, wrote the recipe.
+- `tests/fixtures/recipe-examples.json` lists recipes that must be accepted
+  and recipes that must be refused, with the reason. Another reader of the
+  format (a TypeScript schema, a chat tool) should pass the same file.
+- `Recipe::from_config(&config)` is the recipe that gives exactly what
+  `process(image, &config)` gives, sample for sample. Callers can move to
+  recipes without a picture changing.
+- `prepare_recipe` runs the linear phase (its result is what
+  `build_display_payload` takes for a live stretch in the browser) and
+  `finish_recipe` the rest.
+- A `view` step whose view is `linked` solves one linked MTF stretch from
+  `view.background` and the step's own `sigma` and `shadowRule`; the view
+  document records that the stretch is linked but not those two numbers.
+
 ## Raw sensor frames (live previews)
 
 A raw Bayer frame from a camera (a Seestar's star-view preview, say) is not a

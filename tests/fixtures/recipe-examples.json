@@ -1,0 +1,132 @@
+{
+  "comment": "Recipes that must be accepted, and recipes that must be refused with a message containing `error`. Shared with any other reader of the format (a TypeScript schema, a chat tool), so it parses the same documents the same way.",
+  "valid": [
+    {
+      "name": "the smallest recipe",
+      "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] }
+    },
+    {
+      "name": "astra's live stretch",
+      "recipe": {
+        "version": 1,
+        "name": "Live stretch",
+        "autocrop": true,
+        "steps": [
+          { "op": "gradient", "order": 2, "sigma": 2.5 },
+          { "op": "stretch", "algorithm": { "method": "mtf", "bgPercent": 0.15, "sigma": 3.0, "linked": true } },
+          { "op": "greenRemoval", "amount": 0.5 },
+          { "op": "saturation", "amount": 1.25 }
+        ]
+      }
+    },
+    {
+      "name": "defaults fill in; a disabled step keeps its numbers",
+      "recipe": {
+        "version": 1,
+        "steps": [
+          { "op": "gradient" },
+          { "op": "colorCalibrate" },
+          { "op": "stretch", "algorithm": { "method": "statistical", "targetMedian": 0.18, "lowPercentile": 0.5, "highPercentile": 99.9 } },
+          { "op": "denoise", "threshold": 3.5, "enabled": false },
+          { "op": "contrast", "amount": 1.3 },
+          { "op": "starReduction" },
+          { "op": "curve", "points": [[0, 0], [0.25, 0.2], [0.75, 0.85], [1, 1]] }
+        ]
+      }
+    },
+    {
+      "name": "raw sensor frame: star white balance, one range, noisiest channel",
+      "recipe": {
+        "version": 1,
+        "linkedNormalization": true,
+        "steps": [
+          { "op": "whiteBalanceStars", "fallbackGains": [1.3, 2.2] },
+          { "op": "stretch", "algorithm": { "method": "mtf", "bgPercent": 0.2, "sigma": 2.0, "linked": true }, "shadowRule": "noisiest" }
+        ]
+      }
+    },
+    {
+      "name": "per-channel view with a linked stretch",
+      "recipe": {
+        "version": 1,
+        "steps": [
+          { "op": "gradient" },
+          {
+            "op": "view",
+            "sigma": 2.5,
+            "shadowRule": "quietest",
+            "view": {
+              "channels": [
+                { "id": "R", "enabled": true, "color": [1, 0, 0], "auto": true, "black": 0, "white": 1, "mid": 0.5, "curve": [[0, 0], [1, 1]] },
+                { "id": "G", "enabled": true, "color": [0, 1, 0], "auto": true, "black": 0, "white": 1, "mid": 0.5, "curve": [[0, 0], [0.5, 0.45], [1, 1]] },
+                { "id": "B", "enabled": true, "color": [0, 0, 1], "auto": false, "black": 0.01, "white": 0.9, "mid": 0.2, "curve": [[0, 0], [1, 1]] }
+              ],
+              "linked": true,
+              "master": [[0, 0], [1, 1]],
+              "saturation": 1.2,
+              "greenRemoval": 0.4,
+              "background": 0.2
+            }
+          },
+          { "op": "denoise" }
+        ]
+      }
+    },
+    {
+      "name": "a disabled second stretch is allowed",
+      "recipe": {
+        "version": 1,
+        "steps": [
+          { "op": "stretch", "algorithm": { "method": "log", "factor": 0.2 }, "enabled": false },
+          { "op": "stretch", "algorithm": { "method": "linear", "lowPercentile": 1, "highPercentile": 99.5 } }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    { "name": "no version", "error": "version", "recipe": { "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] } },
+    { "name": "a later version", "error": "version 2 is not supported", "recipe": { "version": 2, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] } },
+    { "name": "no stretch at all", "error": "no enabled stretch or view step", "recipe": { "version": 1, "steps": [{ "op": "gradient" }] } },
+    { "name": "the only stretch is disabled", "error": "no enabled stretch or view step", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 }, "enabled": false }] } },
+    {
+      "name": "two stretches",
+      "error": "step 1 (stretch): step 0 already stretched the image",
+      "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }, { "op": "stretch", "algorithm": { "method": "log", "factor": 0.1 } }] }
+    },
+    {
+      "name": "gradient removal after the stretch",
+      "error": "step 1 (gradient): works on linear data",
+      "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }, { "op": "gradient" }] }
+    },
+    {
+      "name": "saturation before the stretch",
+      "error": "step 0 (saturation): works on the stretched picture",
+      "recipe": { "version": 1, "steps": [{ "op": "saturation", "amount": 1.2 }, { "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] }
+    },
+    {
+      "name": "white balance after another step",
+      "error": "step 1 (whiteBalanceStars): must be the first step",
+      "recipe": { "version": 1, "steps": [{ "op": "gradient" }, { "op": "whiteBalanceStars" }, { "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] }
+    },
+    { "name": "an operation that does not exist", "error": "unknown variant `sharpen`", "recipe": { "version": 1, "steps": [{ "op": "sharpen" }] } },
+    { "name": "a misspelt parameter", "error": "unknown field `sigm`", "recipe": { "version": 1, "steps": [{ "op": "gradient", "sigm": 2 }, { "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] } },
+    { "name": "a misspelt recipe field", "error": "unknown field `autoCrop`", "recipe": { "version": 1, "autoCrop": false, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] } },
+    { "name": "a stretch method that does not exist", "error": "unknown variant `gamma`", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "gamma", "factor": 0.1 } }] } },
+    { "name": "a stretch missing its number", "error": "missing field `sigma`", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "mtf", "bgPercent": 0.2, "linked": true } }] } },
+    { "name": "enabled is not a boolean", "error": "enabled must be true or false", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 }, "enabled": "no" }] } },
+    { "name": "gradient order out of range", "error": "step 0 (gradient): order must be 1, 2 or 3, not 5", "recipe": { "version": 1, "steps": [{ "op": "gradient", "order": 5 }, { "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }] } },
+    { "name": "background target of zero", "error": "step 0 (stretch): bgPercent must be between 0 and 1", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "mtf", "bgPercent": 0, "sigma": 2, "linked": true } }] } },
+    { "name": "green removal above one", "error": "step 1 (greenRemoval): amount must be between 0 and 1, not 1.5", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }, { "op": "greenRemoval", "amount": 1.5 }] } },
+    {
+      "name": "a disabled step is still checked",
+      "error": "step 1 (contrast): amount must be between 1 and 5, not 0.5",
+      "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }, { "op": "contrast", "amount": 0.5, "enabled": false }] }
+    },
+    {
+      "name": "a curve with two points at the same x",
+      "error": "step 1 (curve): points has two points with the same x",
+      "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }, { "op": "curve", "points": [[0, 0], [0.5, 0.2], [0.5, 0.8], [1, 1]] }] }
+    },
+    { "name": "percentiles the wrong way round", "error": "lowPercentile must be below highPercentile", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "linear", "lowPercentile": 99, "highPercentile": 1 } }] } }
+  ]
+}

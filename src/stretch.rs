@@ -6,6 +6,7 @@
 //! the remaining algorithms are ported from the Python processinator.
 
 use rayon::prelude::*;
+use serde::{Deserialize, Serialize};
 
 use crate::autocrop::{self, AutocropParams, CropBounds};
 use crate::image::Image;
@@ -15,7 +16,17 @@ use crate::stats;
 ///
 /// Construct defaults with [`StretchAlgorithm::mtf`] and friends, then
 /// adjust fields with struct-update syntax where needed.
-#[derive(Debug, Clone, PartialEq)]
+///
+/// As data (in a [`Recipe`](crate::Recipe)) it is an object tagged by
+/// `method`, with camelCase fields and no defaults:
+/// `{"method": "mtf", "bgPercent": 0.15, "sigma": 3.0, "linked": true}`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(
+    tag = "method",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase",
+    deny_unknown_fields
+)]
 pub enum StretchAlgorithm {
     /// Midtones Transfer Function (GraXpert-style). Default. Good
     /// all-around choice; `linked` subtracts each channel's background
@@ -231,7 +242,8 @@ pub fn normalize(image: &mut Image, stats_bounds: CropBounds, linked: bool) {
 /// point, `(median - p25) + sigma * 1.4826 * MAD`; the linked stretch uses one
 /// distance for all channels so the sky comes out neutral, and this chooses
 /// which.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub enum ShadowRule {
     /// The smallest distance: the quietest channel decides. The default, and
     /// right for stacks, where the channels are about equally noisy.

@@ -16,6 +16,7 @@
 //! Works on linear or stretched data; the estimate is scale-free.
 
 use rayon::prelude::*;
+use serde::{Deserialize, Serialize};
 
 use crate::image::Image;
 use crate::stats;
@@ -29,7 +30,8 @@ const B3: [f64; 5] = [1.0 / 16.0, 4.0 / 16.0, 6.0 / 16.0, 4.0 / 16.0, 1.0 / 16.0
 const NOISE_LEVELS: [f64; 7] = [0.8907, 0.2007, 0.0855, 0.0412, 0.0203, 0.0102, 0.0051];
 
 /// How detail coefficients below the threshold are treated.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub enum ThresholdMode {
     /// Keep-or-kill. Preserves star photometry exactly — the standard
     /// choice for astronomy.
