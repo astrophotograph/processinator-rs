@@ -148,6 +148,8 @@ let picture = run_recipe(read_fits(path)?, &recipe)?;
 - Every parameter has a default (`{"op": "gradient"}` is a whole step), and
   writing a recipe out writes every parameter, so a stored recipe does not
   change when a default does. The stretch `algorithm` has no defaults.
+- A recipe holds at most 32 steps (`MAX_RECIPE_STEPS`), switched-off ones
+  included: recipes arrive over APIs, and steps after the stretch may repeat.
 - Unknown operations and misspelt fields are refused. Errors name the step:
   `step 2 (saturation): amount must be between 0 and 4, not 9`. They are
   written to be shown to whoever, or whatever, wrote the recipe.

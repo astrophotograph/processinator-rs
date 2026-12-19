@@ -58,7 +58,8 @@ pub use self::gradient::{remove_gradient, GradientParams};
 pub use self::image::Image;
 pub use self::pipeline::{prepare, prepare_with_bounds, process, PipelineConfig};
 pub use self::recipe::{
-    finish_recipe, prepare_recipe, run_recipe, Recipe, RecipeError, Step, StepOp, RECIPE_VERSION,
+    finish_recipe, prepare_recipe, run_recipe, Recipe, RecipeError, Step, StepOp, MAX_RECIPE_STEPS,
+    RECIPE_VERSION,
 };
 pub use self::stretch::{
     apply_mtf_solution, mtf_display_solution, mtf_display_solution_with, mtf_stats_channel,

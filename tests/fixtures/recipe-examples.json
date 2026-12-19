@@ -81,6 +81,46 @@
           { "op": "stretch", "algorithm": { "method": "linear", "lowPercentile": 1, "highPercentile": 99.5 } }
         ]
       }
+    },
+    {
+      "name": "exactly the most steps a recipe may hold (32)",
+      "recipe": {
+        "version": 1,
+        "steps": [
+          { "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 }
+        ]
+      }
     }
   ],
   "invalid": [
@@ -127,6 +167,48 @@
       "error": "step 1 (curve): points has two points with the same x",
       "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } }, { "op": "curve", "points": [[0, 0], [0.5, 0.2], [0.5, 0.8], [1, 1]] }] }
     },
-    { "name": "percentiles the wrong way round", "error": "lowPercentile must be below highPercentile", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "linear", "lowPercentile": 99, "highPercentile": 1 } }] } }
+    { "name": "percentiles the wrong way round", "error": "lowPercentile must be below highPercentile", "recipe": { "version": 1, "steps": [{ "op": "stretch", "algorithm": { "method": "linear", "lowPercentile": 99, "highPercentile": 1 } }] } },
+    {
+      "name": "more steps than a recipe may hold (33)",
+      "error": "recipe has 33 steps; at most 32 are allowed",
+      "recipe": {
+        "version": 1,
+        "steps": [
+          { "op": "stretch", "algorithm": { "method": "arcsinh", "factor": 0.1 } },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 },
+          { "op": "saturation", "amount": 1.02 },
+          { "op": "saturation", "amount": 1.03 },
+          { "op": "saturation", "amount": 1.04 },
+          { "op": "saturation", "amount": 1.00 },
+          { "op": "saturation", "amount": 1.01 }
+        ]
+      }
+    }
   ]
 }

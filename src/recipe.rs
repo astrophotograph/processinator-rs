@@ -78,6 +78,14 @@ use crate::view::{apply_view, image_planes, ChannelStretch, View};
 /// The only recipe version there is.
 pub const RECIPE_VERSION: u32 = 1;
 
+/// The most steps a recipe may hold, switched off ones included.
+///
+/// A recipe can come from anyone who can reach an application's API, and
+/// steps after the stretch may repeat, so without a bound one request could
+/// hold a core for as long as it liked. No recipe an editor or
+/// [`Recipe::from_config`] makes comes near this (the longest has ten).
+pub const MAX_RECIPE_STEPS: usize = 32;
+
 /// An ordered list of processing steps. See the [module docs](self).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -538,6 +546,12 @@ impl Recipe {
             return Err(RecipeError::whole(format!(
                 "recipe version {} is not supported (this is version {RECIPE_VERSION})",
                 self.version
+            )));
+        }
+        if self.steps.len() > MAX_RECIPE_STEPS {
+            return Err(RecipeError::whole(format!(
+                "recipe has {} steps; at most {MAX_RECIPE_STEPS} are allowed",
+                self.steps.len()
             )));
         }
         for (i, step) in self.steps.iter().enumerate() {
