@@ -99,10 +99,15 @@ midtone from the statistics of the plane it is given, so give it the full image
 (the payload's statistics are the full image's too).
 
 The order of operations is fixed and is written out at the top of `src/view.rs`.
-Two files copied from stretchinator pin the two implementations together:
-`tests/fixtures/curve-vectors.json` (the tone curve, to 1e-12) and
-`tests/fixtures/pixel-vectors.json` (the whole pipeline for one pixel, to 1e-6).
-When they change in stretchinator, copy them here again. `Curve` and
+Three files copied from stretchinator pin the two implementations together:
+`tests/fixtures/curve-vectors.json` (the tone curve, to 1e-12),
+`tests/fixtures/pixel-vectors.json` (the whole pipeline for one pixel, to 1e-6)
+and `tests/fixtures/contrast-vectors.json` (the `contrast` step over a small
+picture, to 1e-12: stretchinator previews contrast after a view, around the
+picture's mean, and the `contrast` step is what renders it). The pixel vectors
+that carry a `contrast` are for stretchinator's shader, which is handed the
+mean; they are skipped here. When the files change in stretchinator, copy them
+here again. `Curve` and
 `apply_curve` are usable on their own.
 
 ## Recipes (the pipeline as data)

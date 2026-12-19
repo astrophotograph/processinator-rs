@@ -2316,5 +2316,393 @@
    0,
    0
   ]
+ },
+ {
+  "name": "contrast around a given mean",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.8,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "contrast": {
+   "amount": 1.5,
+   "mean": 0.4
+  },
+  "rgb": [
+   0.10000000000000003,
+   0.55,
+   1
+  ]
+ },
+ {
+  "name": "contrast that clips at both ends",
+  "channels": [
+   {
+    "x": 0.05,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.95,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "contrast": {
+   "amount": 3,
+   "mean": 0.5
+  },
+  "rgb": [
+   0,
+   0.5,
+   1
+  ]
+ },
+ {
+  "name": "contrast at 1 is off",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.5,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.8,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1,
+  "greenRemoval": 0,
+  "contrast": {
+   "amount": 1,
+   "mean": 0.4
+  },
+  "rgb": [
+   0.20000000000000004,
+   0.5,
+   0.8
+  ]
+ },
+ {
+  "name": "contrast after saturation and the master curve",
+  "channels": [
+   {
+    "x": 0.2,
+    "color": [
+     1,
+     0,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.7,
+    "color": [
+     0,
+     1,
+     0
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "x": 0.3,
+    "color": [
+     0,
+     0,
+     1
+    ],
+    "stretch": {
+     "black": 0,
+     "white": 1,
+     "mid": 0.5
+    },
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "master": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    0.15
+   ],
+   [
+    0.75,
+    0.85
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "saturation": 1.25,
+  "greenRemoval": 0.5,
+  "contrast": {
+   "amount": 1.4,
+   "mean": 0.35
+  },
+  "rgb": [
+   0,
+   0.5879912499999997,
+   0.13730609375000002
+  ]
  }
 ]

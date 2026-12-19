@@ -12,6 +12,9 @@ use serde_json::Value;
 /// there, copy them here again.
 const PIXEL_VECTORS: &str = include_str!("fixtures/pixel-vectors.json");
 const VIEW_EXAMPLES: &str = include_str!("fixtures/view-examples.json");
+/// Also from stretchinator's `fixtures/`: small whole pictures before and
+/// after contrast (`contrastImage` in `src/gl/reference.ts`).
+const CONTRAST_VECTORS: &str = include_str!("fixtures/contrast-vectors.json");
 
 fn channel(id: &str, color: [f64; 3]) -> ChannelView {
     ChannelView {
@@ -91,8 +94,16 @@ fn matches_every_stretchinator_pixel_vector() {
         "fixture looks truncated: {} cases",
         cases.len()
     );
+    let mut with_contrast = 0;
     for case in cases {
         let name = case["name"].as_str().unwrap();
+        // A case with `contrast` pins stretchinator's shader to a mean it is
+        // handed. Contrast here is a separate step that takes the mean from
+        // the picture itself, and `contrast-vectors.json` pins that (below).
+        if case.get("contrast").is_some() {
+            with_contrast += 1;
+            continue;
+        }
         let ids: Vec<String> = (0..case["channels"].as_array().unwrap().len())
             .map(|i| format!("c{i}"))
             .collect();
@@ -148,6 +159,10 @@ fn matches_every_stretchinator_pixel_vector() {
             );
         }
     }
+    assert!(
+        cases.len() - with_contrast >= 20,
+        "too few cases left without contrast"
+    );
 }
 
 #[test]
@@ -365,4 +380,30 @@ fn a_linked_stretch_goes_in_as_overrides_and_matches_the_mtf_stretch() {
         worst < 1e-9,
         "differs from the linked MTF stretch by {worst}"
     );
+}
+
+/// The live editor previews contrast in the browser and the recipe's
+/// `contrast` step renders it here; the two must be the same arithmetic.
+#[test]
+fn contrast_matches_every_stretchinator_contrast_vector() {
+    let cases: Value = serde_json::from_str(CONTRAST_VECTORS).unwrap();
+    let cases = cases.as_array().unwrap();
+    assert!(cases.len() >= 5, "fixture looks truncated");
+    for case in cases {
+        let name = case["name"].as_str().unwrap();
+        let channels: Vec<Vec<f64>> = serde_json::from_value(case["channels"].clone()).unwrap();
+        let want: Vec<Vec<f64>> = serde_json::from_value(case["out"].clone()).unwrap();
+        let width = channels[0].len();
+        let mut image = Image::from_channels(width, 1, channels);
+        processinator::contrast(&mut image, case["amount"].as_f64().unwrap());
+        for (c, want) in want.iter().enumerate() {
+            for (i, want) in want.iter().enumerate() {
+                let got = image.channel(c)[i];
+                assert!(
+                    (got - want).abs() <= 1e-12,
+                    "{name}: channel {c} sample {i} is {got}, stretchinator has {want}"
+                );
+            }
+        }
+    }
 }
